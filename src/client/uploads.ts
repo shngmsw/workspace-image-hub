@@ -27,10 +27,8 @@ export class DriveDownloadError extends Error {
 
 export type UploadStatus =
   | { readonly state: "queued" }
-  /** `open()` in flight. Instant for local files; a Drive download otherwise. */
   | { readonly state: "fetching" }
   | { readonly state: "uploading"; readonly loaded: number; readonly total: number }
-  /** Every byte sent; the server is decoding and encoding. */
   | { readonly state: "converting" }
   | { readonly state: "done"; readonly asset: AssetView }
   | { readonly state: "failed"; readonly code: ErrorCode | ClientErrorCode; readonly issue?: InputIssue };

@@ -140,7 +140,6 @@ export function decodeRecord(raw: string): AssetRecord | null {
   };
 }
 
-/** `false` when present but invalid. Absent in records stored before the field existed; `null` once such a record is rewritten. */
 function decodeOriginalSize(value: unknown): PixelSize | null | false {
   if (value === undefined || value === null) return null;
   if (!isObject(value)) return false;
@@ -148,7 +147,6 @@ function decodeOriginalSize(value: unknown): PixelSize | null | false {
   return isCount(width, 1) && isCount(height, 1) ? { width, height } : false;
 }
 
-/** `false` when present but invalid. Absent in records stored before the field existed. */
 function decodeClient(value: unknown): ClientName | null | false {
   if (value === undefined || value === null) return null;
   return typeof value === "string" ? (parseClientName(value) ?? false) : false;
