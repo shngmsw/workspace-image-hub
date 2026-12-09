@@ -76,7 +76,6 @@ export interface Config {
     readonly sessionTtlSeconds: number;
   };
   readonly access: AccessPolicy;
-  /** Empty = the service API is off. */
   readonly serviceTokens: readonly ServiceToken[];
   readonly drive: DriveBootConfig | null;
   readonly storage: StorageConfig;
@@ -235,7 +234,6 @@ function splitList(raw: string): string[] {
 
 const SERVICE_TOKEN_MIN_CHARS = 32;
 
-/** Issues never quote a token: the startup log must not leak one. */
 export function parseServiceTokens(raw: string, issues: string[]): readonly ServiceToken[] {
   const tokens: ServiceToken[] = [];
   const perClient = new Map<string, number>();

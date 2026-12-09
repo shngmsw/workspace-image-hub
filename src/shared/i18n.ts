@@ -290,7 +290,6 @@ export function formatBytes(bytes: number, locale: Locale): string {
   return `${number} ${units[unit] ?? "B"}`;
 }
 
-// Rounded down so a large saving never reads as 100% while bytes remain.
 export function savedPercent(originalBytes: number, storedBytes: number): number {
   return originalBytes === 0 ? 0 : Math.floor(((originalBytes - storedBytes) * 100) / originalBytes);
 }

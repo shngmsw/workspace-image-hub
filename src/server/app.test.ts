@@ -224,7 +224,6 @@ describe("service API", () => {
     expect(asset.canDelete).toBeUndefined();
     expect((await app.request(`/i/${asset.id}.webp`)).status).toBe(200);
 
-    // In the UI the asset shows up, but only an admin may delete it.
     const listed = await app.request("/api/assets", as("alice@example.com"));
     expect(((await listed.json()) as { assets: AssetView[] }).assets.map((a) => [a.id, a.client, a.canDelete])).toEqual([[asset.id, "alpha", false]]);
     expect((await app.request(`/api/assets/${asset.id}`, as("alice@example.com", { method: "DELETE" }))).status).toBe(403);

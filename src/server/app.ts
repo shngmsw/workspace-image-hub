@@ -137,7 +137,6 @@ export function createApp(deps: AppDeps): Hono {
     return c.body(null, 204, NO_STORE);
   });
 
-  // Server-to-server API. Registered only when SERVICE_TOKENS is set; otherwise these paths 404.
   if (serviceAuth.enabled) {
     app.post(ROUTES.serviceUpload.path, async (c) => {
       const client = serviceAuth.requireClient(c.req.raw);

@@ -18,7 +18,6 @@ export const ROUTES = {
   serviceDelete: { method: "DELETE", path: "/api/service/v1/assets/:id", auth: "service", note: "Bearer token; only the client's own assets; 204; idempotent" },
 } as const;
 
-/** Server-to-server routes live under this prefix. They take a bearer token, never a cookie, and skip the Origin check. */
 export const SERVICE_API_PREFIX = "/api/service/";
 
 export type TransportErrorCode = "unauthenticated" | "cross_origin" | "invalid_input" | "too_large" | "internal";
@@ -205,7 +204,6 @@ export interface DriveBootConfig {
   readonly appId: string;
 }
 
-/** base64url JSON from an upload header; `undefined` when absent, oversized or malformed. */
 function decodeMetaHeader(header: string | null | undefined): unknown {
   if (header == null || header.length > 12_288) return undefined;
   const bytes = fromBase64Url(header);

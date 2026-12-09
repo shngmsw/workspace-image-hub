@@ -33,7 +33,6 @@ export interface ServiceIngestInput {
   readonly bytes: Uint8Array;
   readonly originalName: FileName;
   readonly tags: readonly Tag[];
-  /** Checked against the allow-list by the caller. */
   readonly uploadedBy: { readonly email: Email; readonly name: string };
 }
 
@@ -42,9 +41,7 @@ export interface Hub {
   list(actor: Actor): Promise<AssetView[]>;
   update(actor: Actor, id: AssetId, patch: AssetPatch): Promise<AssetView>;
   remove(actor: Actor, id: AssetId): Promise<void>;
-  /** Upload on behalf of a member through the service API. The asset belongs to `client`. */
   ingestForClient(client: ClientName, input: ServiceIngestInput): Promise<ServiceAssetView>;
-  /** Delete an asset `client` uploaded. Idempotent; another uploader's asset is `forbidden`. */
   removeForClient(client: ClientName, id: AssetId): Promise<void>;
 }
 

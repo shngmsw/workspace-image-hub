@@ -41,8 +41,6 @@ export type AccessDecision =
   | { readonly allowed: false; readonly reason: Extract<AuthErrorCode, "not_allowed" | "email_unverified"> };
 
 /**
- * The whole authorization rule. Pure; exhaustively unit-tested.
- *
  * 1. `emailVerified !== true` -> email_unverified.
  * 2. email in `policy.emails` (exact, lowercased) -> allowed. Any Google account, e.g. a contractor.
  * 3. `hd` present, and `hd` OR the email's domain is in `policy.domains` (exact) -> allowed.
@@ -67,11 +65,6 @@ export function decideAccess(identity: GoogleIdentity, policy: AccessPolicy): Ac
   return { allowed: false, reason: "not_allowed" };
 }
 
-/**
- * Cookie names and flags, derived from APP_URL so operators never configure them.
- * https -> `__Host-` names with Secure (Path=/, no Domain). http (local dev / LAN) -> plain names
- * without Secure. HttpOnly and SameSite=Lax always.
- */
 export interface CookiePolicy {
   readonly session: string;
   readonly nonce: string;

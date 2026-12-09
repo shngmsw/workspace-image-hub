@@ -148,10 +148,6 @@ export function parseSource(raw: unknown): Parsed<AssetSource> {
   return raw === "upload" || raw === "drive" ? ok(raw) : fail("source_unknown");
 }
 
-/**
- * Name of a server-to-server client, taken from SERVICE_TOKENS. Recorded on every asset that client
- * uploads, so that it can delete only its own assets.
- */
 export type ClientName = Brand<string, "ClientName">;
 
 export const CLIENT_NAME_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/u;
@@ -184,13 +180,11 @@ export interface AssetRecord {
   readonly source: AssetSource;
   readonly width: number;
   readonly height: number;
-  /** Null only for records stored before this field existed. */
   readonly originalSize: PixelSize | null;
   readonly frames: number;
   readonly originalBytes: number;
   readonly storedBytes: number;
   readonly uploadedBy: { readonly email: Email; readonly name: string };
-  /** The service client that uploaded the asset; null for uploads from the UI. */
   readonly client: ClientName | null;
   readonly createdAt: IsoTimestamp;
   readonly updatedAt: IsoTimestamp;
@@ -224,16 +218,11 @@ export interface AssetView {
   readonly canDelete: boolean;
 }
 
-/**
- * An asset a service client uploaded belongs to that client: the app that holds its link removes
- * it through the service API, so in the UI only admins may delete it.
- */
 export function canDelete(viewer: Viewer, record: AssetRecord): boolean {
   if (viewer.isAdmin) return true;
   return record.client === null && viewer.email === record.uploadedBy.email;
 }
 
-/** The view of an asset that does not depend on who is looking. */
 export function toPlainView(record: AssetRecord, publicBaseUrl: string): Omit<AssetView, "canDelete"> {
   return {
     id: record.id,

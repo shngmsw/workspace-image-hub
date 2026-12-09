@@ -93,7 +93,6 @@ export async function createLocalStore(options: LocalStoreOptions): Promise<Asse
         throw unavailable(error);
       }
       try {
-        // Stat the handle, not the path: no race with a concurrent delete.
         const { size } = await handle.stat();
         const body = Readable.toWeb(handle.createReadStream()) as ReadableStream<Uint8Array>;
         return { body, size };
@@ -117,7 +116,6 @@ export async function createLocalStore(options: LocalStoreOptions): Promise<Asse
         const tmp = join(tmpDir, randomUUID());
         try {
           await stage(tmp, new TextEncoder().encode(encodeRecord(next)));
-          // rename replaces atomically; safe because the lock excludes deleteRecord for this id.
           await rename(tmp, recordPath(id));
         } catch (error) {
           throw unavailable(error);

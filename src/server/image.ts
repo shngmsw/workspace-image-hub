@@ -53,13 +53,11 @@ async function transcode(input: Uint8Array, policy: TranscodePolicy): Promise<Tr
   if (inputFormat === null) throw new HubError("unsupported_format", { format: formatName(meta) });
 
   const frames = meta.pages ?? 1;
-  // A multi-page TIFF is a document, not an animation: only its first page is kept.
   const animated = (inputFormat === "gif" || inputFormat === "webp") && frames > 1;
   const frameHeight = meta.pageHeight ?? meta.height;
   if (meta.width * frameHeight * (animated ? frames : 1) > policy.maxInputPixels) {
     throw new HubError("too_many_pixels", { maxPixels: policy.maxInputPixels });
   }
-  // Animated input is not auto-oriented below, so its original size must not be either.
   const originalSize = animated
     ? { width: meta.width, height: frameHeight }
     : { width: meta.autoOrient.width, height: meta.autoOrient.height };
